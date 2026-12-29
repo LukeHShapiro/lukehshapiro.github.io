@@ -43,6 +43,7 @@ footer{padding:36px 0 48px}
 .sec h2{margin-bottom:16px}
 .sec.wide{grid-template-columns:1fr}
 .sec>*{min-width:0}
+.sec.text{align-items:start}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0 0 72px}
 video{display:block;width:100%;height:auto}
 .sec.wide video{max-width:900px}
