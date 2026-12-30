@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mine-detection drone, Luke Shapiro</title>
+<meta name="description" content="A design study for an eight-rotor drone that looks for buried mines with magnetic sensors, and what the simulations got wrong.">
+<meta property="og:title" content="Mine-detection drone, Luke Shapiro">
+<meta property="og:description" content="A design study for an eight-rotor drone that looks for buried mines with magnetic sensors, and what the simulations got wrong.">
+<link rel="canonical" href="https://lukehshapiro.com/drone.html">
+<meta property="og:url" content="https://lukehshapiro.com/drone.html">
+<meta property="og:image" content="https://lukehshapiro.com/img/drone-survey.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314694a'/%3E%3Cpath d='M10 7v18h13' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="name" href="index.html">Luke Shapiro</a><nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a></nav></div></header>
+<main id="main">
+
+<div class="wrap"><div class="top"><h1>Mine-detection drone</h1><p>A design for a drone that looks for buried mines with magnetic sensors. It exists as a design and a set of simulations. It has not been built or flown.</p></div>
+<dl class="facts"><div><dt>Status</dt><dd>Design and simulation</dd></div><div><dt>My part</dt><dd>The design decisions</dd></div><div><dt>Software</dt><dd>Written by Claude, an AI model</dd></div><div><dt>Size</dt><dd>About 15 kg, 1.5 m between opposite motors</dd></div><div><dt>Sensors</dt><dd>Four magnetometers</dd></div></dl>
+<section class="sec"><div><h2>What I decided</h2><ul><li>Search from the air instead of on foot</li><li>Switch from ground radar to magnetic sensing</li><li>Four sensors in a row, to cover more ground on each pass</li><li>A boom to hold the sensors away from the motors and battery</li><li>Eight rotors, so it can lose a motor and keep flying</li><li>21-inch propellers, because the manufacturer publishes measured thrust for them</li><li>A sandwich-panel center hub instead of a solid plate. The skins alone are about 30 times stiffer for their weight</li></ul></div>
+<figure class="plate"><img src="img/drone-layout.svg" width="740" height="712" alt="Top view of an eight-rotor drone with a boom leading to a crossbar that holds four sensors"><figcaption>The layout from above, drawn to scale from the design dimensions. The sensors are green.</figcaption></figure></section>
+<section class="sec wide"><div><h2>Rules it had to follow</h2></div>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>What it meant for the design</th></tr></thead><tbody>
+<tr><td>US defense law on foreign lidar</td><td>Since June 30, 2026 the Defense Department can’t buy or operate Chinese-made lidar. I dropped the Livox unit I had picked.</td></tr>
+<tr><td>FAA Part 107</td><td>The drone has to be registered and stay under 55 lb. The design is about 33 lb.</td></tr>
+<tr><td>Flying out of sight</td><td>This needs separate FAA approval, so the plan keeps the drone in view of the pilot.</td></tr>
+<tr><td>Magnetic cleanliness</td><td>In the model, one half-gram steel screw 10 mm from a sensor is about 6,600 times worse than all eight motors. Parts near the sensors have to be nonmagnetic.</td></tr></tbody></table></div></section>
+<section class="sec wide"><div><h2>What was built</h2><p>Everything so far is software. Claude wrote the code for all of it.</p><ul><li>A radar simulation of buried mines, rocks, roots and metal scraps</li><li>A model of how much the drone’s own motors and wiring disturb its sensors</li><li>Simulated survey flights, and a detector trained on them</li><li>A desktop app that checks a design’s magnetic interference</li></ul></div></section>
+<section class="sec text"><div><h2>It found the mines, and the rocks</h2><p>The first version used ground radar. When the detector was set to catch nearly every mine, it also flagged 95% of the clutter: rocks, roots, air pockets and metal scraps. That is about 8,000 false alarms per hectare.</p><p>A plastic mine and a rock look alike to radar because neither is metal. Better software didn’t fix that.</p></div><div><h2>A result that was too good</h2><p>The magnetic detector first appeared to cut false alarms by 43%. The simulated clutter was always weaker than the real targets, so telling them apart was too easy.</p><p>With realistic metal scrap added, most of that gain went away. A magnetometer can’t tell a buried shell from a piece of scrap the same size, and it can’t see a mine with no metal in it.</p></div></section>
+<section class="sec wide"><figure><img loading="lazy" src="img/drone-survey.png" width="975" height="771" style="max-width:min(100%,760px)" alt="Simulated magnetic map of a 60 by 60 meter field with eight targets circled among green scrap markers and white rock markers"><figcaption>One simulated 60 × 60 m survey. Blue circles are targets, green crosses are larger pieces of scrap and white marks are magnetic rocks. Most targets don’t stand out from the background.</figcaption></figure></section>
+<section class="sec wide"><div><h2>What’s left</h2><p>All of these results are simulated. The next step is a ground test that measures how much the motors and wiring disturb a real sensor, because that sets the length of the boom.</p></div></section></div>
+<div class="wrap"><p class="next">Next project: <a href="cooler.html">Dorm-room swamp cooler</a></p></div>
+</main>
+<footer><div class="wrap contact"><a href="mailto:shapirolukeh@gmail.com">shapirolukeh@gmail.com</a><a href="https://www.linkedin.com/in/lukeshapiro358/">LinkedIn</a><a href="https://github.com/LukeHShapiro">GitHub</a></div></footer>
+</body>
+</html>
