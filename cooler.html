@@ -32,9 +32,12 @@
 <section class="sec"><figure><img loading="lazy" src="img/cooler-board.jpg" width="1600" height="1002" alt="Hand-soldered controller board with a Raspberry Pi Pico, transistor, capacitor and USB-C connector"><figcaption>The controller: a Raspberry Pi Pico switching the pump from USB-C power.</figcaption></figure>
 <div><h2>What testing changed</h2><ul><li>Laptop power was reaching the pump, so I added a blocking diode.</li><li>A water probe now stops the pump before it runs dry.</li><li>A splashed sensor gives a false reading, so the display flags it.</li><li>Running the pump about 30% of the time cost less than 1 °F of cooling.</li></ul></div></section>
 <section class="sec wide"><div><h2>Requirements we met</h2></div>
-<div class="scroll"><table><thead><tr><th>Requirement</th><th>Target</th><th>Result</th></tr></thead><tbody>
+<div class="scroll"><table><thead><tr><th>Requirement</th><th>Final target</th><th>Result</th></tr></thead><tbody>
+<tr><td>Cooling</td><td>10 to 15 °F drop in outlet air</td><td>10 to 13 °F measured, met</td></tr>
 <tr><td>Prototype budget</td><td>$125 or less</td><td>$112.15, met</td></tr>
 <tr><td>Kit power</td><td>Under 6 W</td><td>5.3 W calculated, met. Pump measured at 4.8 W</td></tr>
+<tr><td>Materials cost per kit</td><td>Under $50</td><td>$33.65 estimated at 10,000 kits, met</td></tr>
+<tr><td>Water use</td><td>Under 4 L/h, raised from 2 L/h during the project</td><td>About 2.5 to 3.8 L/h, met</td></tr>
 </tbody></table></div></section>
 <section class="sec wide"><figure class="plate"><a href="img/cooler-drawing.png"><img loading="lazy" src="img/cooler-drawing.png" width="1800" height="1391" alt="Assembly drawing TC-003 with four views, a parts list and Luke Shapiro in the drawn-by box"></a><figcaption>Assembly drawing. Select it to see it full size.</figcaption></figure></section></div>
 <div class="wrap"><p class="next">Next project: <a href="frc.html">FRC Team 8592</a></p></div>
